@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nosotros · Destino Click</title>
+<meta name="description" content="Ubicados en Guadalajara, somos una agencia mayorista de viajes dedicada a brindar experiencias emocionantes y únicas a nuestros clientes.">
+<meta name="theme-color" content="#061430">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="nosotros">
+<div data-site-header></div>
+
+<!-- Textos de destinoclick.com/nosotros -->
+<main>
+  <section class="pass-hero" data-pass="nosotros">
+    <span class="eyebrow"><b>A1</b> Nosotros</span>
+    <h1>Tus sueños <span class="route-ul">a un click</span></h1>
+    <p class="lead">Ubicados en Guadalajara, somos una agencia mayorista de viajes dedicada a brindar experiencias emocionantes y únicas a nuestros clientes.</p>
+  </section>
+
+  <section class="section" style="padding-top:clamp(30px,5vw,60px)">
+    <div class="container split">
+      <figure class="frame" data-reveal="zoom">
+        <div class="media" data-scene="beach" data-src="assets/img/nosotros-1.jpg" data-ph="Foto de la página Nosotros actual (o el post “Somos parte de…”)"></div>
+        <figcaption>Guadalajara, México ✈</figcaption>
+      </figure>
+      <div class="stack" style="gap:20px">
+        <span class="eyebrow" data-reveal><b>01</b> Quiénes somos</span>
+        <h2 class="title" data-reveal>Años de experiencia <span class="route-ul">en la industria</span></h2>
+        <p class="lead" data-reveal>Ofrecemos paquetes turísticos para destinos nacionales e internacionales. Nuestro personal está capacitado para crear itinerarios personalizados y trabajamos en estrecha colaboración con hoteles, aerolíneas y proveedores de servicios para obtener los mejores precios y comodidades.</p>
+        <p class="hand" data-reveal style="font-size:32px;line-height:1.1;color:var(--navy-700)">¡Descubre el mundo con nosotros y permite que hagamos realidad tus sueños de viaje!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-head section-head--center" style="margin-bottom:50px">
+        <span class="eyebrow" data-reveal><b>02</b> Correspondencia</span>
+        <h2 class="title" data-reveal>Misión y <span class="route-ul">visión</span></h2>
+      </div>
+      <div class="mv" data-stagger="160">
+        <article class="letter">
+          <span class="postage" data-mark></span>
+          <span class="eyebrow">Por avión · Par avion</span>
+          <h3>Misión</h3>
+          <p id="mision"></p>
+        </article>
+        <article class="letter">
+          <span class="postage" data-mark></span>
+          <span class="eyebrow">Por avión · Par avion</span>
+          <h3>Visión</h3>
+          <p id="vision"></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:40px">
+        <span class="eyebrow" data-reveal><b>03</b> Página de visas</span>
+        <h2 class="title" data-reveal>Nuestros <span class="route-ul">valores</span></h2>
+      </div>
+      <div class="stampbook" id="values" data-reveal></div>
+    </div>
+  </section>
+
+  <section style="padding-bottom:var(--section-y)"><div data-next="equipo"></div></section>
+</main>
+
+<div data-site-footer></div>
+<script src="js/data.js"></script>
+<script>
+  document.getElementById('mision').textContent = DC.MISION;
+  document.getElementById('vision').textContent = DC.VISION;
+  const shapes = ['stamp--circle', 'stamp--rect stamp--navy', 'stamp--oval stamp--red', 'stamp--rect stamp--sun', 'stamp--circle stamp--navy', 'stamp--oval', 'stamp--rect stamp--red', 'stamp--circle stamp--sun', 'stamp--rect'];
+  const rot = [-8, 5, -3, 9, -12, 4, -6, 7, -4];
+  document.getElementById('values').innerHTML = DC.VALORES.map((v, i) =>
+    '<span class="stamp ' + shapes[i] + '" style="--r:' + rot[i] + 'deg;--d:' + (0.25 + i * 0.22).toFixed(2) + 's"><i data-icon="' + v.i + '"></i>' + v.t + '<small>Destino Click</small></span>').join('');
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

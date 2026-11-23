@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipo Destino Click</title>
+<meta name="description" content="Viaja hacia el éxito con el compromiso de vivir. Conoce al equipo Destino Click.">
+<meta name="theme-color" content="#061430">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="equipo">
+<div data-site-header></div>
+
+<!-- Textos y personas de destinoclick.com/equipo-dc -->
+<main>
+  <section class="pass-hero" data-pass="equipo">
+    <span class="eyebrow"><b>C1</b> Equipo Destino Click</span>
+    <h1>Viaja hacia el éxito con <span class="route-ul">el compromiso de vivir.</span></h1>
+    <p class="lead">Conoce al equipo.</p>
+  </section>
+
+  <section class="section" style="padding-top:clamp(20px,4vw,40px)">
+    <div class="container">
+      <div class="crew" id="crew" data-stagger="120"></div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container split">
+      <figure class="frame" data-reveal="zoom">
+        <div class="media" data-scene="people" data-src="assets/img/equipo-grupo.jpg" data-ph="Foto de equipo de la página Equipo actual"></div>
+        <figcaption>Equipo Destino Click</figcaption>
+      </figure>
+      <div class="stack" style="gap:20px">
+        <span class="eyebrow" data-reveal><b>C1</b> En cabina</span>
+        <h2 class="title" data-reveal>Detrás de cada reserva <span class="route-ul">hay un equipo</span></h2>
+        <p class="lead" data-reveal>Trabajando para que todo suceda.</p>
+        <a class="btn" href="contacto.html" style="justify-self:start" data-reveal>Ponte en contacto <i data-icon="arrow"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-block:var(--section-y)"><div data-next="contacto"></div></section>
+</main>
+
+<div data-site-footer></div>
+<script src="js/data.js"></script>
+<script>
+  document.getElementById('crew').innerHTML = DC.TEAM.map((t, i) =>
+    '<article class="badge" id="' + t.id + '" style="--i:' + i + '"><div class="badge__card"><span class="badge__clip"></span>' +
+      '<div class="badge__top"><span>EQUIPO DC</span><b>DC·0' + (i + 1) + '</b></div>' +
+      '<div class="media" data-src="' + t.img + '"><span class="badge__initials" style="--av:' + t.av + '">' + DC.initials(t.name) + '</span></div>' +
+      '<div class="badge__body"><h3>' + t.name + '</h3>' + (t.role ? '<span class="badge__role">' + t.role + '</span>' : '') +
+      '<div class="badge__links">' +
+        '<a class="icon-btn" href="https://wa.me/' + t.wa + '" target="_blank" rel="noopener" aria-label="WhatsApp de ' + t.name + '"><i data-icon="whatsapp"></i></a>' +
+        '<a class="icon-btn" href="tel:+' + t.wa + '" aria-label="Llamar a ' + t.name + '"><i data-icon="phone"></i></a>' +
+        '<span class="mono small muted">' + t.phone + '</span></div>' +
+      '<div data-barcode="' + t.id + '"></div></div></div></article>').join('');
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

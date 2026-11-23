@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destinos · Destino Click</title>
+<meta name="description" content="Cada lugar tiene su propia historia, su propio encanto.">
+<meta name="theme-color" content="#061430">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="destinos">
+<div data-site-header></div>
+
+<!-- Textos de destinoclick.com/lugares. PENDIENTE: el texto del párrafo viene de un resumen; pegar aquí el texto exacto del sitio. -->
+<main>
+  <section class="pass-hero" data-pass="destinos">
+    <span class="eyebrow"><b>B1</b> Destinos</span>
+    <h1>Cada lugar tiene su propia historia, <span class="route-ul">su propio encanto.</span></h1>
+    <p class="lead">No solo destinos, sino experiencias que transformarán tu visión del mundo: ruinas antiguas, aguas cristalinas y ciudades vibrantes.</p>
+  </section>
+
+  <section class="section section--sand" style="padding-top:clamp(40px,6vw,70px)">
+    <div class="container">
+      <div class="section-head section-head--split" style="margin-bottom:44px">
+        <div class="stack" style="gap:16px">
+          <span class="eyebrow" data-reveal><b>B1</b> Galería</span>
+          <h2 class="title" data-reveal>Comienza aquí <span class="route-ul">tu aventura.</span></h2>
+        </div>
+        <div class="destline" data-reveal>
+          <span class="destline__label">DESTINOS</span>
+          <span class="board-text" data-flap="NACIONALES|INTERNACIONALES" data-len="15" data-every="3200"></span>
+        </div>
+      </div>
+      <div class="postcards" id="gallery" data-stagger="60"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container quote-band" data-reveal>
+      <small>BY DESTINOS Y CRUCEROS SELECTOS</small>
+      <p>Que nunca falten <span class="hl">destinos por descubrir</span>.</p>
+      <a class="btn btn--lg" href="https://wa.me/523339569239?text=Hola%20Destino%20Click%2C%20quiero%20cotizar%20un%20destino." target="_blank" rel="noopener" data-magnetic><i data-icon="whatsapp"></i> Ponte en contacto</a>
+    </div>
+  </section>
+
+  <section style="padding-bottom:var(--section-y)"><div data-next="experiencias"></div></section>
+</main>
+
+<div data-site-footer></div>
+<script src="js/data.js"></script>
+<script>
+  // Postales sin nombres inventados: solo las fotos de la galería actual
+  document.getElementById('gallery').innerHTML = DC.GALERIA.map((g, i) =>
+    '<button class="pc gallery-item" type="button" data-lightbox aria-label="Ver foto ' + (i + 1) + '">' +
+      '<div class="media" data-scene="' + g.scene + '" data-src="' + g.img + '" data-ph="Foto ' + (i + 1) + ' de la galería de destinos"></div>' +
+      '<span class="pc__stamp"><span>DC</span></span><span class="pc__postmark">GDL<br>✈<br>MÉXICO</span>' +
+      '<span class="pc__body"><span class="pc__tag">Destino Click</span></span></button>').join('');
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

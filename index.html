@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destino Click · Tus sueños a un click</title>
+<meta name="description" content="Destino Click, by Destinos y Cruceros selectos. Agencia mayorista de viajes en Guadalajara. Trabajamos con agencias de viajes para coordinar itinerarios.">
+<meta name="theme-color" content="#061430">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 40'%3E%3Cpath d='M7 9v22h6a11 11 0 0 0 0-22Z' fill='none' stroke='%233D4148' stroke-width='5.5'/%3E%3Cpath d='M27.5 2.5a6.5 6.5 0 0 0-6.5 6.5c0 4.8 6.5 11.5 6.5 11.5S34 13.8 34 9a6.5 6.5 0 0 0-6.5-6.5Z' fill='%2314AFA6'/%3E%3Cpath d='M48 14.5a10 10 0 1 0 0 13' fill='none' stroke='%2314AFA6' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="inicio">
+<div data-site-header></div>
+
+<!-- Todos los textos vienen de destinoclick.com o de las publicaciones de Destino Click -->
+<main>
+  <!-- 1 · DESPEGUE: la ventanilla se abre y, al hacer scroll, la atraviesas -->
+  <section class="takeoff" id="takeoff" data-pin>
+    <div class="takeoff__sticky">
+      <div class="cloud" data-parallax="0.3" style="left:3%;top:22%;scale:.6"></div>
+      <div class="cloud" data-parallax="0.18" style="left:44%;top:12%;scale:.4;opacity:.8"></div>
+      <div class="container takeoff__grid">
+        <div class="takeoff__copy">
+          <span class="chip"><b>GDL</b> Agencia mayorista · Guadalajara</span>
+          <h1 class="takeoff__title">Tus sueños<br>a un <span class="click">click<span class="ripple" aria-hidden="true"></span><span class="cursor" aria-hidden="true"><i data-icon="pointer"></i></span></span></h1>
+          <p class="lead">Somos el operador detrás de cada experiencia. Trabajamos con agencias de viajes para coordinar itinerarios.</p>
+          <div class="actions">
+            <a class="btn btn--lg" href="agencias.html" data-magnetic>Soy agencia de viajes <i data-icon="arrow"></i></a>
+            <a class="btn btn--ghost btn--lg" href="#destinos">Nuestros destinos</a>
+          </div>
+        </div>
+
+        <div class="takeoff__stage">
+          <div class="window" aria-label="Ventanilla de avión con vista al destino">
+            <div class="window__glass">
+              <div class="window__scenes" id="window-scenes">
+                <div class="media is-on" data-scene="beach" data-src="assets/img/ventanilla-1.jpg" data-ph="Foto vertical: playa o costa vista desde el avión" data-label="NACIONAL"></div>
+                <div class="media" data-scene="city" data-src="assets/img/ventanilla-2.jpg" data-ph="Foto vertical: ciudad vista desde el avión" data-label="INTERNACIONAL"></div>
+                <div class="media" data-scene="cruise" data-src="assets/img/ventanilla-3.jpg" data-ph="Foto vertical: crucero en mar abierto" data-label="CRUCEROS"></div>
+              </div>
+              <div class="window__clouds" aria-hidden="true"><div class="cloud"></div><div class="cloud"></div><div class="cloud"></div></div>
+              <div class="window__shade" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="flyover" aria-live="polite">DESTINO <span class="board-text board-text--light" id="flyover" data-len="13"></span></div>
+        </div>
+      </div>
+
+      <div class="altimeter" aria-hidden="true">
+        <span><small>ALTITUD</small><b id="alt">0 ft</b></span>
+        <span><small>VELOCIDAD</small><b id="spd">0 kn</b></span>
+        <span><small>RUMBO</small><b>GDL→∞</b></span>
+      </div>
+      <div class="takeoff__cue" aria-hidden="true">DESLIZA PARA DESPEGAR <i></i></div>
+    </div>
+  </section>
+
+  <!-- 2 · NUESTROS DESTINOS (sección de la página de inicio actual) -->
+  <section class="section" id="destinos">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack" style="gap:18px">
+          <span class="eyebrow" data-reveal><b>B1</b> Nuestros destinos</span>
+          <h2 class="title" data-reveal>Comienza aquí <span class="route-ul">tu aventura.</span></h2>
+          <p class="lead" data-reveal>Encuentra hoteles, viajes a tu medida y consejos de aventura.</p>
+        </div>
+        <div class="destline" data-reveal aria-label="Destinos nacionales, internacionales y cruceros">
+          <span class="destline__label">TU PRÓXIMO<br>DESTINO</span>
+          <span class="board-text" data-flap="NACIONAL|INTERNACIONAL|CRUCEROS" data-len="13" data-every="3200"></span>
+        </div>
+      </div>
+
+      <div class="carousel" data-carousel data-reveal>
+        <div class="carousel__track" id="dest-carousel"></div>
+        <div class="carousel__nav">
+          <div class="carousel__dots"></div>
+          <div class="carousel__arrows">
+            <button type="button" data-prev aria-label="Anterior"><i data-icon="arrow-left"></i></button>
+            <button type="button" data-next-slide aria-label="Siguiente"><i data-icon="arrow"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="actions" style="margin-top:34px" data-reveal><a class="btn btn--lg" href="destinos.html" data-magnetic>Descubre más <i data-icon="arrow"></i></a></div>
+    </div>
+  </section>
+
+  <!-- 3 · PASAPORTE -->
+  <section class="section section--sand">
+    <div class="container passport-wrap">
+      <div class="stack" style="gap:20px">
+        <span class="eyebrow" data-reveal><b>A1</b> Nosotros</span>
+        <h2 class="title" data-reveal>Un viaje es más que <span class="route-ul">elegir un destino</span></h2>
+        <p class="lead" data-reveal>Ubicados en Guadalajara, somos una agencia mayorista de viajes dedicada a brindar experiencias emocionantes y únicas a nuestros clientes.</p>
+        <a class="link-arrow" href="nosotros.html" data-reveal>Conoce más de nosotros <i data-icon="arrow"></i></a>
+      </div>
+
+      <div class="passport" data-reveal>
+        <div class="passport__page passport__page--left"></div>
+        <div class="passport__page passport__page--right">
+          <span class="passport__label">Visas · Visas · Visados</span>
+          <span class="stamp stamp--circle" style="left:6%;top:12%;--r:-12deg;--d:1.7s">Itinerarios<br>personalizados</span>
+          <span class="stamp stamp--rect stamp--navy" style="right:6%;top:16%;--r:7deg;--d:2s">Nacional<small>destinos</small></span>
+          <span class="stamp stamp--oval stamp--red" style="left:10%;top:58%;--r:6deg;--d:2.3s">Internacional<small>destinos</small></span>
+          <span class="stamp stamp--rect stamp--sun" style="right:8%;top:60%;--r:-9deg;--d:2.6s">Cruceros<br>selectos</span>
+        </div>
+        <div class="passport__cover">
+          <div class="passport__face passport__front"><span data-mark></span><b>PASAPORTE<br>DESTINO CLICK</b><small>MÉXICO · GDL</small></div>
+          <div class="passport__face passport__back passport__page">
+            <span class="passport__label">Pasaporte / Passport · MEX</span>
+            <div class="idpage">
+              <div class="idpage__photo" data-mark></div>
+              <dl>
+                <div><dt>Nombre</dt><dd>DESTINO CLICK</dd></div>
+                <div><dt>Somos</dt><dd>AGENCIA MAYORISTA</dd></div>
+                <div><dt>Ubicación</dt><dd>GUADALAJARA</dd></div>
+                <div><dt>By</dt><dd>DESTINOS Y CRUCEROS SELECTOS</dd></div>
+              </dl>
+              <span class="idpage__sign">Destino Click</span>
+            </div>
+            <div class="mrz">P&lt;MEXCLICK&lt;&lt;DESTINO&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>TUS&lt;SUENOS&lt;A&lt;UN&lt;CLICK&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;GDL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · RUTA DE VUELO: cada escala es un texto de destinoclick.com/nosotros -->
+  <section class="flightpath flightpath--deep" id="ruta" data-pin>
+    <div class="flightpath__sticky">
+      <div class="flightpath__head">
+        <div class="container stack" style="gap:16px">
+          <span class="eyebrow"><b>A2</b> Cómo trabajamos</span>
+          <h2 class="title" style="max-width:15em">Detrás de cada reserva hay un equipo <span class="route-ul is-in">trabajando para que todo suceda.</span></h2>
+        </div>
+      </div>
+      <div class="flightpath__track">
+        <span class="flightpath__land" style="left:180px;top:58%;width:520px;height:240px"></span>
+        <span class="flightpath__land" style="left:1250px;top:62%;width:640px;height:220px"></span>
+        <span class="flightpath__land" style="left:2150px;top:50%;width:480px;height:300px"></span>
+        <svg class="flightpath__svg" viewBox="0 0 2800 800" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+          <path class="fp-path" d="M120 640 C 400 640, 520 420, 800 440 S 1200 700, 1500 630 S 1900 400, 2200 440 S 2600 650, 2740 600"/>
+          <path class="fp-done done" d="M120 640 C 400 640, 520 420, 800 440 S 1200 700, 1500 630 S 1900 400, 2200 440 S 2600 650, 2740 600"/>
+        </svg>
+        <div class="flightpath__plane" data-plane></div>
+        <div class="stop" data-at=".1"><span class="stop__pin"></span><div class="stop__card"><span class="mono">ESCALA 01</span><h3>Itinerarios personalizados</h3><p>Nuestro personal está capacitado para crear itinerarios personalizados.</p></div></div>
+        <div class="stop" data-at=".37"><span class="stop__pin"></span><div class="stop__card"><span class="mono">ESCALA 02</span><h3>Hoteles, aerolíneas y proveedores</h3><p>Trabajamos en estrecha colaboración con ellos para obtener los mejores precios y comodidades.</p></div></div>
+        <div class="stop" data-at=".64"><span class="stop__pin"></span><div class="stop__card"><span class="mono">ESCALA 03</span><h3>Nacionales e internacionales</h3><p>Paquetes turísticos para destinos nacionales e internacionales.</p></div></div>
+        <div class="stop" data-at=".9"><span class="stop__pin"></span><div class="stop__card"><span class="mono">ESCALA 04</span><h3>Seguridad y calidad</h3><p>Un servicio personalizado, con seguridad y calidad durante todo el proceso.</p></div></div>
+      </div>
+      <div class="flightpath__progress" aria-hidden="true"><span>GDL</span><i></i><span>TU DESTINO</span></div>
+    </div>
+  </section>
+
+  <!-- 5 · ETIQUETA DE EQUIPAJE (post "Básicos que un humano necesita") -->
+  <section class="carousel-belt">
+    <div class="container carousel-belt__grid">
+      <div class="stack" style="gap:20px">
+        <span class="eyebrow" data-reveal><b>BG</b> Reclamo de equipaje</span>
+        <h2 data-reveal>Proyecta el destino preferido de tus clientes.</h2>
+        <p class="lead" data-reveal>En www.destinoclick.com</p>
+        <div class="actions" data-reveal><a class="btn btn--light btn--lg" href="destinos.html" data-magnetic>Ver destinos <i data-icon="arrow"></i></a></div>
+      </div>
+      <div class="luggage-tag__wrap" data-reveal="drop">
+        <div class="luggage-tag">
+          <div class="luggage-tag__head"><span>EQUIPAJE · BAG TAG</span><b>GDL</b></div>
+          <h3>Básicos que un<b>humano necesita:</b></h3>
+          <ol>
+            <li>Oxígeno</li>
+            <li>Agua</li>
+            <li><span class="typed" data-type="Viajar|Destino Click"></span><span class="caret" aria-hidden="true"></span></li>
+          </ol>
+          <div data-barcode="bagtag"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · SEÑALÉTICA DE PUERTAS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:40px">
+        <span class="eyebrow" data-reveal><b>→</b> Explora</span>
+        <h2 class="title" data-reveal>Que nunca falten <span class="route-ul">destinos por descubrir</span></h2>
+      </div>
+      <div data-reveal>
+        <div class="gates-sign"><span><i data-icon="arrow-left"></i> PUERTAS A1 – C2</span><span>DESTINO CLICK <i data-icon="arrow"></i></span></div>
+        <div class="gates" id="gates"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · POSTALES (publicaciones de Instagram) -->
+  <section class="section section--sky" style="overflow:hidden">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack" style="gap:18px">
+          <span class="eyebrow" data-reveal><b>IG</b> @destino_click</span>
+          <h2 class="title" data-reveal>Síguenos en <span class="route-ul">Instagram</span></h2>
+        </div>
+        <span class="drag-hint" data-reveal>↯ puedes moverlas</span>
+      </div>
+      <div class="postboard" data-drag-board data-stagger="90">
+        <article class="postcard postcard--hello" data-drag style="left:0;top:40px;--r:-3deg">
+          <div>
+            <h3>Síguenos en Instagram</h3>
+            <p>@destino_click</p>
+            <a class="btn btn--sm" href="https://www.instagram.com/destino_click/" target="_blank" rel="noopener"><i data-icon="instagram"></i> Seguir</a>
+          </div>
+          <div class="postage" data-mark></div>
+          <span class="postmark">GDL<br>✈<br>MÉXICO</span>
+        </article>
+        <a class="postcard" data-drag href="https://www.instagram.com/destino_click/" target="_blank" rel="noopener" style="left:30%;top:0;--r:5deg"><div class="media" data-scene="plane" data-src="assets/img/ig-1.jpg" data-ph="Post: Un viaje es más que elegir un destino"></div><figcaption>Un viaje es más que elegir un destino</figcaption></a>
+        <a class="postcard" data-drag href="https://www.instagram.com/destino_click/" target="_blank" rel="noopener" style="left:52%;top:120px;--r:-4deg"><div class="media" data-scene="beach" data-src="assets/img/ig-2.jpg" data-ph="Post: chat Destino Click"></div><figcaption>¿De verdad? 😍</figcaption></a>
+        <a class="postcard" data-drag href="https://www.instagram.com/destino_click/" target="_blank" rel="noopener" style="left:74%;top:10px;--r:3deg"><div class="media" data-scene="balloon" data-src="assets/img/ig-3.jpg" data-ph="Post: Que así luzcan tus instantáneas"></div><figcaption>Que así luzcan tus instantáneas</figcaption></a>
+        <a class="postcard" data-drag href="https://www.instagram.com/destino_click/" target="_blank" rel="noopener" style="left:12%;top:330px;--r:-2deg"><div class="media" data-scene="mountain" data-src="assets/img/ig-4.jpg" data-ph="Post: La señal que necesitas"></div><figcaption>La señal que necesitas</figcaption></a>
+        <a class="postcard" data-drag href="https://www.instagram.com/destino_click/" target="_blank" rel="noopener" style="left:68%;top:330px;--r:6deg"><div class="media" data-scene="cruise" data-src="assets/img/ig-5.jpg" data-ph="Post: Somos el operador detrás de cada experiencia"></div><figcaption>Somos el operador detrás de cada experiencia</figcaption></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · PASE DE ABORDAR (CTA) -->
+  <section class="section" style="padding-top:clamp(40px,6vw,80px)">
+    <div class="container">
+      <article class="bpass" data-reveal="pass">
+        <div class="bpass__main">
+          <div class="bpass__top"><span>PASE DE ABORDAR · BOARDING PASS</span><span class="pass__class">DESTINO CLICK</span></div>
+          <h2>La señal que necesitas.</h2>
+          <p class="lead" style="margin-top:-8px">Ponte en contacto. Destino Click, tus sueños a un click.</p>
+          <dl class="bpass__meta">
+            <div><dt>Teléfono</dt><dd>+52 333 956 9239</dd></div>
+            <div><dt>WhatsApp</dt><dd>Escríbenos</dd></div>
+            <div><dt>Ubicación</dt><dd>Guadalajara</dd></div>
+          </dl>
+        </div>
+        <div class="bpass__stub">
+          <span class="pass__stub-label">ABORDAR</span>
+          <div data-qr="destinoclick"></div>
+          <a class="btn" href="https://wa.me/523339569239?text=Hola%20Destino%20Click%2C%20me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener"><i data-icon="whatsapp"></i> WhatsApp</a>
+          <a class="link-arrow" href="contacto.html">Contacto <i data-icon="arrow"></i></a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<div data-site-footer></div>
+
+<script src="js/data.js"></script>
+<script>
+  // Contenido generado antes de main.js (para que reciba íconos, imágenes y animaciones)
+  (function () {
+    document.getElementById('dest-carousel').innerHTML = DC.GALERIA.map((g, i) =>
+      '<button class="carousel__slide" type="button" data-lightbox aria-label="Ver foto ' + (i + 1) + '">' +
+        '<div class="media" data-scene="' + g.scene + '" data-src="' + g.img + '" data-ph="Foto ' + (i + 1) + ' de la galería de destinos"></div></button>').join('');
+
+    document.getElementById('gates').innerHTML = DC.NAV.map(n =>
+      '<a class="gate" href="' + n.href + '"><span class="gate__code">' + n.gate + '</span><span class="gate__icon"><i data-icon="' + n.icon + '"></i></span>' +
+      '<span><h3>' + n.label + '</h3><p>' + n.desc + '</p></span><span class="gate__arrow"><i data-icon="arrow"></i></span></a>').join('');
+
+    DC.ready = [function (DC) {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.add('is-loaded'), 200));
+
+      /* Ventanilla: cambia de vista cada pocos segundos */
+      const scenes = [...document.querySelectorAll('#window-scenes > .media')];
+      const fly = document.getElementById('flyover');
+      let si = 0;
+      DC.flap(fly, scenes[0].dataset.label, 13);
+      if (!reduce) setInterval(() => {
+        scenes[si].classList.remove('is-on'); si = (si + 1) % scenes.length; scenes[si].classList.add('is-on');
+        DC.flap(fly, scenes[si].dataset.label, 13);
+      }, 4200);
+
+      /* Altímetro ligado al despegue (decorativo) */
+      const alt = document.getElementById('alt'), spd = document.getElementById('spd');
+      document.getElementById('takeoff').addEventListener('progress', e => {
+        const p = e.detail;
+        alt.textContent = Math.round(p * p * 35000).toLocaleString('es-MX') + ' ft';
+        spd.textContent = Math.round(Math.min(1, p * 2) * 480) + ' kn';
+      });
+    }];
+  })();
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto · Destino Click</title>
+<meta name="description" content="Ponte en contacto. Llámenos en México al +52 333 956 9239.">
+<meta name="theme-color" content="#061430">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="contacto">
+<div data-site-header></div>
+
+<!-- Datos de destinoclick.com/contacto -->
+<main>
+  <section class="pass-hero" data-pass="contacto">
+    <span class="eyebrow"><b>C2</b> Contacto</span>
+    <h1>Ponte en <span class="route-ul">contacto</span></h1>
+    <p class="lead">Llámenos en México al +52 333 956 9239.</p>
+  </section>
+
+  <section class="section section--deep">
+    <div class="container tower">
+      <div class="stack" style="gap:22px">
+        <span class="eyebrow" data-reveal><b>C2</b> Canales</span>
+        <div class="freqs" data-stagger="90">
+          <a class="freq" href="tel:+523339569239"><span class="icon-badge"><i data-icon="phone"></i></span><span><small>TELÉFONO · MÉXICO</small><strong>+52 333 956 9239</strong></span><i data-icon="arrow-up-right" style="width:20px;height:20px;color:var(--teal-300)"></i></a>
+          <a class="freq" href="https://wa.me/523339569239" target="_blank" rel="noopener"><span class="icon-badge"><i data-icon="whatsapp"></i></span><span><small>WHATSAPP</small><strong>+52 333 956 9239</strong></span><i data-icon="arrow-up-right" style="width:20px;height:20px;color:var(--teal-300)"></i></a>
+          <a class="freq" href="https://www.instagram.com/destino_click/" target="_blank" rel="noopener"><span class="icon-badge"><i data-icon="instagram"></i></span><span><small>INSTAGRAM</small><strong>@destino_click</strong></span><i data-icon="arrow-up-right" style="width:20px;height:20px;color:var(--teal-300)"></i></a>
+          <a class="freq" href="https://www.facebook.com/profile.php?id=100089603396377" target="_blank" rel="noopener"><span class="icon-badge"><i data-icon="facebook"></i></span><span><small>FACEBOOK</small><strong>Destino Click</strong></span><i data-icon="arrow-up-right" style="width:20px;height:20px;color:var(--teal-300)"></i></a>
+        </div>
+      </div>
+
+      <!-- Mismos campos que el formulario actual: Nombre, Email, Asunto, Mensaje -->
+      <form class="checkin" data-wa="Hola Destino Click, les escribo desde su sitio web:" data-reveal="pass">
+        <div class="checkin__main">
+          <div class="checkin__head"><span>PONTE EN CONTACTO</span><b>C2</b></div>
+          <div class="form-row">
+            <div class="field"><label for="c-nombre">Nombre *</label><input id="c-nombre" name="nombre" data-label="Nombre" required autocomplete="name"></div>
+            <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" data-label="Email" type="email" autocomplete="email"></div>
+          </div>
+          <div class="field"><label for="c-asunto">Asunto *</label><input id="c-asunto" name="asunto" data-label="Asunto" required></div>
+          <div class="field"><label for="c-msg">Mensaje *</label><textarea id="c-msg" name="mensaje" data-label="Mensaje" required></textarea></div>
+          <button class="btn btn--lg" type="submit">Enviar <i data-icon="send"></i></button>
+          <div class="form-ok" hidden><i data-icon="check"></i> Gracias por elegirnos. Mensaje enviado con éxito.</div>
+        </div>
+        <div class="checkin__stub"><div data-qr="contacto"></div><b>DESTINO CLICK</b></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:32px">
+        <span class="eyebrow" data-reveal><b>GDL</b> Ubicación</span>
+        <h2 class="title" data-reveal>Guadalajara, <span class="route-ul">Jalisco</span></h2>
+      </div>
+      <!-- PENDIENTE: reemplazar por un iframe de Google Maps cuando tengan la dirección exacta -->
+      <div class="radar" data-reveal="zoom">
+        <div class="radar__sweep"></div>
+        <div class="radar__rings"><i></i><i></i><i></i><i></i></div>
+        <span class="radar__blip" style="left:22%;top:30%"></span>
+        <span class="radar__blip" style="left:70%;top:24%;animation-delay:-.7s"></span>
+        <span class="radar__blip" style="left:80%;top:70%;animation-delay:-1.3s"></span>
+        <span class="radar__blip" style="left:30%;top:78%;animation-delay:-.4s"></span>
+        <div class="radar__pin"><span>DESTINO CLICK · GDL</span><i data-icon="pin"></i></div>
+        <span class="media__ph"><i data-icon="pin"></i><span>Aquí va el mapa de Google con la dirección de la oficina</span></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-site-footer></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
