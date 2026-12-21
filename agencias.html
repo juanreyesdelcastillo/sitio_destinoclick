@@ -15,10 +15,14 @@
 <main>
   <!-- Agencias con las que ya trabajamos: se editan en js/data.js (DC.AGENCIAS) -->
   <section class="agencies" aria-label="Agencias que ya trabajan con nosotros">
-    <div class="container">
-      <span class="eyebrow"><b>A2</b> Ya trabajan con nosotros</span>
-      <div class="agencies__grid" id="agencies"></div>
+    <div class="container agencies__head">
+      <div class="stack" style="gap:16px">
+        <span class="eyebrow"><b>A2</b> Ya trabajan con nosotros</span>
+        <h2 class="title">Agencias que <span class="route-ul is-in">ya vuelan con nosotros</span></h2>
+      </div>
+      <a class="btn btn--lg" href="https://wa.me/523339569239?text=Hola%20Destino%20Click%2C%20tengo%20una%20agencia%20de%20viajes%20y%20quiero%20trabajar%20con%20ustedes." target="_blank" rel="noopener" data-magnetic><i data-icon="whatsapp"></i> Suma tu agencia</a>
     </div>
+    <div class="agbelt"><div class="agbelt__track" id="agencies"></div></div>
   </section>
 
   <section class="pass-hero pass-hero--after" data-pass="agencias">
@@ -95,8 +99,10 @@
 <div data-site-footer></div>
 <script src="js/data.js"></script>
 <script>
-  document.getElementById('agencies').innerHTML = DC.AGENCIAS.map(a =>
-    '<figure class="agency"' + (a.bg ? ' style="--bg:' + a.bg + '"' : '') + '><img src="' + a.img + '" alt="' + a.name + '"></figure>').join('');
+  // La lista se repite para que la banda no tenga cortes; las copias se ocultan a lectores de pantalla
+  document.getElementById('agencies').innerHTML = [0, 1, 2, 3].map(r => DC.AGENCIAS.map((a, i) =>
+    '<figure class="agtag" style="--i:' + i + (a.bg ? ';--bg:' + a.bg : '') + '"' + (r ? ' aria-hidden="true"' : '') + '><div class="agtag__card"><div class="agtag__logo"><img src="' + a.img + '" alt="' + (r ? '' : a.name) + '"></div>' +
+    '<figcaption>' + a.name + '</figcaption></div></figure>').join('')).join('');
 </script>
 <script src="js/main.js"></script>
 </body>

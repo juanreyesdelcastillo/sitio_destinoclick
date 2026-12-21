@@ -780,11 +780,24 @@ a.freq:hover { transform: translateX(6px); box-shadow: inset 0 0 0 1px var(--tea
 .svc--navy h3 { color: #fff; } .svc--navy p { color: var(--text-inv-2); } .svc--navy .svc__for, .svc--navy .link-arrow { color: var(--teal-300); }
 .legal { font-size: 13px; line-height: 1.6; color: var(--text-2); padding-top: 16px; border-top: 1px solid var(--line); }
 
-/* ============ Logos de agencias ============ */
-.agencies { padding: clamp(110px, 12vw, 136px) 0 28px; background: var(--sky-100); }
-.agencies__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 18px; }
-.agency { margin: 0; height: 112px; padding: 14px; display: grid; place-items: center; border-radius: var(--r-md); background: var(--bg, #fff); box-shadow: var(--shadow-sm); }
-.agency img { width: 100%; height: 84px; object-fit: contain; }
+/* ============ Agencias: etiquetas de equipaje en una banda sin fin ============ */
+.agencies { padding: clamp(118px, 12vw, 146px) 0 26px; background: var(--sky-100); overflow: hidden; }
+.agencies__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 22px 32px; }
+.agbelt { position: relative; margin-top: 30px; padding-bottom: 34px; }
+.agbelt::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: repeating-linear-gradient(90deg, var(--navy-900) 0 46px, var(--navy-700) 46px 50px); }
+.agbelt__track { display: flex; width: max-content; animation: agbelt 64s linear infinite; }
+.agbelt:hover .agbelt__track { animation-play-state: paused; }
+@keyframes agbelt { to { transform: translateX(-50%); } }
+.agtag { position: relative; flex: none; width: 236px; margin: 0 26px 0 0; padding-top: 52px; transform-origin: 50% 5px; animation: agswing 4.6s ease-in-out infinite; animation-delay: calc(var(--i) * -.9s); }
+@keyframes agswing { 0%, 100% { transform: rotate(-1.8deg); } 50% { transform: rotate(1.8deg); } }
+.agtag::before { content: ""; position: absolute; z-index: 2; left: 50%; top: 5px; width: 3px; height: 66px; margin-left: -1.5px; border-radius: 3px; background: var(--navy-900); }
+.agtag__card { position: relative; padding: 36px 14px 16px; border-radius: 26px 26px 16px 16px; background: #fff; box-shadow: 0 16px 34px rgba(10,31,68,.16); transition: transform .4s var(--ease-back), box-shadow .3s; }
+.agtag__card::before { content: ""; position: absolute; left: 50%; top: 11px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--sky-100); box-shadow: 0 0 0 4px var(--sun-400); }
+.agtag:hover { z-index: 3; }
+.agtag:hover .agtag__card { transform: scale(1.07); box-shadow: 0 26px 48px rgba(10,31,68,.24); }
+.agtag__logo { display: grid; place-items: center; height: 124px; padding: 8px; border-radius: 12px; background: var(--bg, #fff); }
+.agtag__logo img { width: 100%; height: 108px; object-fit: contain; }
+.agtag figcaption { margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--line-strong); text-align: center; font: 800 14px/1.2 var(--font-display); color: var(--navy-900); }
 .pass-hero--after { padding-top: clamp(32px, 4vw, 56px); }
 
 /* ============ Mapa de México ============ */
@@ -890,9 +903,11 @@ a.freq:hover { transform: translateX(6px); box-shadow: inset 0 0 0 1px var(--tea
 }
 
 @media (max-width: 1140px) and (min-width: 901px) { .site-nav a { padding: 10px 8px; font-size: 13px; } }
-@media (max-width: 900px) { .agencies { padding-top: 96px; } .agencies__grid { grid-template-columns: repeat(3, 1fr); gap: 10px; } .agency { height: 84px; padding: 10px; } .agency img { height: 62px; } .grid--3 { grid-template-columns: 1fr; } .mxmap text { font-size: 34px; } }
+@media (max-width: 900px) { .agencies { padding-top: 96px; } .grid--3 { grid-template-columns: 1fr; } .mxmap text { font-size: 34px; } }
 @media (prefers-reduced-motion: reduce) { .takeoff__full { display: none; } }
 /* .gallery-item quita fondo y margen al botón: aquí se devuelve el marco de la foto */
 .polaroid.gallery-item { padding: 12px 12px 16px; background: #fff; }
 .pc.gallery-item { padding: 12px 12px 18px; background: #fff; }
 @media (max-width: 600px) { .title .route-ul { white-space: normal; } .title { overflow-wrap: break-word; font-size: clamp(30px, 8.6vw, 38px); } }
+@media (max-width: 600px) { .agtag { width: 176px; margin-right: 18px; } .agtag__logo { height: 92px; } .agtag__logo img { height: 78px; } .agbelt__track { animation-duration: 44s; } }
+@media (prefers-reduced-motion: reduce) { .agbelt { overflow-x: auto; } .agtag[aria-hidden] { display: none; } }
