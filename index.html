@@ -27,7 +27,7 @@
           <p class="lead">Somos el operador detrás de cada experiencia. Trabajamos con agencias de viajes para coordinar itinerarios.</p>
           <div class="actions">
             <a class="btn btn--lg" href="agencias.html" data-magnetic>Soy agencia de viajes <i data-icon="arrow"></i></a>
-            <a class="btn btn--ghost btn--lg" href="#destinos">Nuestros destinos</a>
+            <a class="btn btn--ghost btn--lg" href="destinos.html">Nuestros destinos</a>
           </div>
         </div>
 
@@ -52,36 +52,7 @@
     </div>
   </section>
 
-  <!-- 2 · NUESTROS DESTINOS (sección de la página de inicio actual) -->
-  <section class="section" id="destinos">
-    <div class="container">
-      <div class="section-head section-head--split">
-        <div class="stack" style="gap:18px">
-          <span class="eyebrow" data-reveal><b>B1</b> Nuestros destinos</span>
-          <h2 class="title" data-reveal>Comienza aquí <span class="route-ul">tu aventura.</span></h2>
-          <p class="lead" data-reveal>Encuentra hoteles, viajes a tu medida y consejos de aventura.</p>
-        </div>
-        <div class="destline" data-reveal aria-label="Destinos nacionales, internacionales y cruceros">
-          <span class="destline__label">TU PRÓXIMO<br>DESTINO</span>
-          <span class="board-text" data-flap="NACIONAL|INTERNACIONAL|CRUCEROS" data-len="13" data-every="3200"></span>
-        </div>
-      </div>
-
-      <div class="carousel" data-carousel data-reveal>
-        <div class="carousel__track" id="dest-carousel"></div>
-        <div class="carousel__nav">
-          <div class="carousel__dots"></div>
-          <div class="carousel__arrows">
-            <button type="button" data-prev aria-label="Anterior"><i data-icon="arrow-left"></i></button>
-            <button type="button" data-next-slide aria-label="Siguiente"><i data-icon="arrow"></i></button>
-          </div>
-        </div>
-      </div>
-      <div class="actions" style="margin-top:34px" data-reveal><a class="btn btn--lg" href="destinos.html" data-magnetic>Descubre más <i data-icon="arrow"></i></a></div>
-    </div>
-  </section>
-
-  <!-- 2b · SERVICIOS (resumen; el detalle está en servicios.html) -->
+  <!-- 2 · SERVICIOS (resumen; el detalle está en servicios.html) -->
   <section class="section section--sky" id="servicios">
     <div class="container">
       <div class="section-head" style="margin-bottom:44px">
@@ -141,16 +112,16 @@
       <div class="flightpath__head">
         <div class="container stack" style="gap:16px">
           <span class="eyebrow"><b>A2</b> Cómo trabajamos</span>
-          <h2 class="title" style="max-width:15em">Detrás de cada reserva hay un equipo <span class="route-ul is-in">trabajando para que todo suceda.</span></h2>
+          <h2 class="title">Detrás de cada reserva hay un equipo <span class="route-ul is-in">trabajando para que todo suceda.</span></h2>
         </div>
       </div>
       <div class="flightpath__track">
         <span class="flightpath__land" style="left:180px;top:58%;width:520px;height:240px"></span>
         <span class="flightpath__land" style="left:1250px;top:62%;width:640px;height:220px"></span>
         <span class="flightpath__land" style="left:2150px;top:50%;width:480px;height:300px"></span>
-        <svg class="flightpath__svg" viewBox="0 0 2800 800" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
-          <path class="fp-path" d="M120 640 C 400 640, 520 420, 800 440 S 1200 700, 1500 630 S 1900 400, 2200 440 S 2600 650, 2740 600"/>
-          <path class="fp-done done" d="M120 640 C 400 640, 520 420, 800 440 S 1200 700, 1500 630 S 1900 400, 2200 440 S 2600 650, 2740 600"/>
+        <svg class="flightpath__svg" viewBox="0 0 2800 150" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+          <path class="fp-path" d="M120 104 C 400 104, 520 36, 800 44 S 1200 128, 1500 104 S 1900 32, 2200 44 S 2600 120, 2740 100"/>
+          <path class="fp-done done" d="M120 104 C 400 104, 520 36, 800 44 S 1200 128, 1500 104 S 1900 32, 2200 44 S 2600 120, 2740 100"/>
         </svg>
         <div class="flightpath__plane" data-plane></div>
         <div class="stop" data-at=".1"><span class="stop__pin"></span><div class="stop__card"><span class="mono">ESCALA 01</span><h3>Itinerarios personalizados</h3><p>Nuestro personal está capacitado para crear itinerarios personalizados.</p></div></div>
@@ -162,31 +133,7 @@
     </div>
   </section>
 
-  <!-- 5 · ETIQUETA DE EQUIPAJE (post "Básicos que un humano necesita") -->
-  <section class="carousel-belt">
-    <div class="container carousel-belt__grid">
-      <div class="stack" style="gap:20px">
-        <span class="eyebrow" data-reveal><b>BG</b> Reclamo de equipaje</span>
-        <h2 data-reveal>Proyecta el destino preferido de tus clientes.</h2>
-        <p class="lead" data-reveal>En www.destinoclick.com</p>
-        <div class="actions" data-reveal><a class="btn btn--lg" href="destinos.html" data-magnetic>Ver destinos <i data-icon="arrow"></i></a></div>
-      </div>
-      <div class="luggage-tag__wrap" data-reveal="drop">
-        <div class="luggage-tag">
-          <div class="luggage-tag__head"><span>EQUIPAJE · BAG TAG</span><b>GDL</b></div>
-          <h3>Básicos que un<b>humano necesita:</b></h3>
-          <ol>
-            <li>Oxígeno</li>
-            <li>Agua</li>
-            <li><span class="typed" data-type="Viajar|Destino Click"></span><span class="caret" aria-hidden="true"></span></li>
-          </ol>
-          <div data-barcode="bagtag"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6 · SEÑALÉTICA DE PUERTAS -->
+  <!-- 5 · SEÑALÉTICA DE PUERTAS -->
   <section class="section">
     <div class="container">
       <div class="section-head" style="margin-bottom:40px">
@@ -200,7 +147,7 @@
     </div>
   </section>
 
-  <!-- 7 · POSTALES (publicaciones de Instagram) -->
+  <!-- 6 · POSTALES (publicaciones de Instagram) -->
   <section class="section section--sky" style="overflow:hidden">
     <div class="container">
       <div class="section-head section-head--split">
@@ -224,7 +171,7 @@
     </div>
   </section>
 
-  <!-- 8 · PASE DE ABORDAR (CTA) -->
+  <!-- 7 · PASE DE ABORDAR (CTA) -->
   <section class="section" style="padding-top:clamp(40px,6vw,80px)">
     <div class="container">
       <article class="bpass" data-reveal="pass">
@@ -255,10 +202,6 @@
 <script>
   // Contenido generado antes de main.js (para que reciba íconos, imágenes y animaciones)
   (function () {
-    document.getElementById('dest-carousel').innerHTML = DC.GALERIA.map((g, i) =>
-      '<button class="carousel__slide" type="button" data-lightbox aria-label="Ver foto de ' + g.name + '">' +
-        '<div class="media" data-scene="' + g.scene + '" data-src="' + g.img + '" data-alt="' + g.name + '"></div><span class="carousel__name">' + g.name + '</span></button>').join('');
-
     const spots = ['left:30%;top:0;--r:5deg', 'left:52%;top:110px;--r:-4deg', 'left:75%;top:10px;--r:3deg', 'left:9%;top:350px;--r:-2deg', 'left:73%;top:440px;--r:6deg'];
     document.querySelector('.postboard').insertAdjacentHTML('beforeend', DC.POSTS.map((p, i) =>
       '<a class="postcard" data-drag href="' + p.url + '" target="_blank" rel="noopener" style="' + spots[i % spots.length] + '"><div class="media" data-scene="plane" data-src="' + p.img + '" data-alt="' + p.text + '"></div><figcaption>' + p.text + '</figcaption></a>').join(''));

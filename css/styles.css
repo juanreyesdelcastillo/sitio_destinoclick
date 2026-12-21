@@ -389,6 +389,19 @@ html.no-ph-labels .media__ph { display: none; }
 .flightpath--deep .flightpath__progress { color: var(--text-inv-2); }
 .flightpath--deep .flightpath__progress i { background: rgba(255,255,255,.12); }
 
+/* Escritorio: título, ruta y tarjetas van uno debajo del otro; así no se enciman en pantallas bajas */
+@media (min-width: 901px) {
+  .flightpath__sticky { display: flex; flex-direction: column; }
+  .flightpath__head { position: relative; top: auto; flex: none; padding-top: clamp(88px, 12vh, 130px); }
+  .flightpath__head .title { font-size: clamp(28px, min(4.4vw, 6.6vh), 64px); }
+  .flightpath__track { position: relative; inset: auto; flex: 1; min-height: 0; background-image: none !important; }
+  .flightpath__track::before { content: ""; position: absolute; inset: -500px 0 0; background: radial-gradient(rgba(255,255,255,.1) 1.4px, transparent 1.6px) 0 0 / 22px 22px; }
+  .flightpath__svg { inset: auto; left: 0; top: clamp(14px, calc((100svh - 640px) * .36), 150px); width: 2800px; height: 150px; }
+  .stop { gap: 40px; }
+  .stop__pin::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 44px; margin-left: -1px; background: rgba(255,255,255,.4); }
+  .stop__card { opacity: .6; padding: 18px 20px; }
+}
+
 /* ============ Etiqueta de equipaje (Básicos) ============ */
 .carousel-belt { position: relative; overflow: hidden; padding-block: var(--section-y) 0; }
 .carousel-belt__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
