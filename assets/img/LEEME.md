@@ -1,36 +1,22 @@
 # Imágenes del sitio
 
-Coloca cada foto en `assets/img/` con **exactamente** este nombre y aparece sola; mientras no exista se ve una ilustración con la etiqueta de qué va ahí.
-Para ocultar las etiquetas sin tener todas las fotos, agrega `class="no-ph-labels"` al `<html>`.
+Para cambiar una foto, reemplaza el archivo con el mismo nombre. Ideal: JPG de ~1400px y menos de 400 KB.
 
-Lo ideal es usar las mismas fotos de destinoclick.com y de sus publicaciones. JPG/WebP de ~1600px de ancho, < 400 KB.
+## Entregadas por el cliente
+- `equipo-*.jpg`, `equipo-grupo.jpg` (collage), `exp-1..3.jpg` (clientes), `agencias/*` (logos), `ig-1..5.jpg` y `visa-americana.jpg` (publicaciones).
+- `../video/ventanilla.mp4` y `ventanilla-poster.jpg`: video de la portada actual de destinoclick.com.
+- Originales en `../../../material/`.
 
-| Archivo | Página | Qué foto va |
+## Fotos libres (CC0: uso comercial sin crédito)
+| Archivo | Lugar | Fuente |
 |---|---|---|
-| `assets/img/ig-1.jpg` | agencias.html | Post: Un viaje es más que elegir un destino |
-| `assets/img/equipo-grupo.jpg` | equipo.html | Foto de equipo de la página Equipo actual |
-| `assets/img/exp-1.jpg` | experiencias.html | Foto 1 de la galería de Experiencias |
-| `assets/img/exp-2.jpg` | experiencias.html | Foto 2 de la galería de Experiencias |
-| `assets/img/exp-3.jpg` | experiencias.html | Foto 3 de la galería de Experiencias |
-| `assets/img/exp-4.jpg` | experiencias.html | Foto 4 de la galería de Experiencias |
-| `assets/img/exp-5.jpg` | experiencias.html | Foto 5 de la galería de Experiencias |
-| `assets/img/exp-6.jpg` | experiencias.html | Foto 6 de la galería de Experiencias |
-| `assets/img/exp-7.jpg` | experiencias.html | Foto 7 de la galería de Experiencias |
-| `assets/img/exp-8.jpg` | experiencias.html | Foto 8 de la galería de Experiencias |
-| `assets/img/exp-9.jpg` | experiencias.html | Foto 9 de la galería de Experiencias |
-| `assets/img/ventanilla-1.jpg` | index.html | Foto vertical: playa o costa vista desde el avión |
-| `assets/img/ventanilla-2.jpg` | index.html | Foto vertical: ciudad vista desde el avión |
-| `assets/img/ventanilla-3.jpg` | index.html | Foto vertical: crucero en mar abierto |
-| `assets/img/ig-2.jpg` | index.html | Post: chat Destino Click |
-| `assets/img/ig-3.jpg` | index.html | Post: Que así luzcan tus instantáneas |
-| `assets/img/ig-4.jpg` | index.html | Post: La señal que necesitas |
-| `assets/img/ig-5.jpg` | index.html | Post: Somos el operador detrás de cada experiencia |
-| `assets/img/nosotros-1.jpg` | nosotros.html | Foto de la página Nosotros actual (o el post “Somos parte de…”) |
-| `assets/img/destino-1.jpg` | index.html (carrusel) + destinos.html | Foto 1 de la galería que hoy tiene su página de Inicio / Destinos |
-| `assets/img/destino-2.jpg` | index.html (carrusel) + destinos.html | Foto 2 de la galería que hoy tiene su página de Inicio / Destinos |
-| `assets/img/destino-3.jpg` | index.html (carrusel) + destinos.html | Foto 3 de la galería que hoy tiene su página de Inicio / Destinos |
-| `assets/img/destino-4.jpg` | index.html (carrusel) + destinos.html | Foto 4 de la galería que hoy tiene su página de Inicio / Destinos |
-| `assets/img/destino-5.jpg` | index.html (carrusel) + destinos.html | Foto 5 de la galería que hoy tiene su página de Inicio / Destinos |
-| `assets/img/destino-6.jpg` | index.html (carrusel) + destinos.html | Foto 6 de la galería que hoy tiene su página de Inicio / Destinos |
-| `assets/img/destino-7.jpg` | index.html (carrusel) + destinos.html | Foto 7 de la galería que hoy tiene su página de Inicio / Destinos |
-| `assets/img/destino-8.jpg` | index.html (carrusel) + destinos.html | Foto 8 de la galería que hoy tiene su página de Inicio / Destinos |
+| destino-1 | Cancún | https://www.rawpixel.com/image/5948213/ |
+| destino-2 | Ciudad de México | https://www.rawpixel.com/image/5942123/ |
+| destino-3 | Madrid | https://www.rawpixel.com/image/5946987/ |
+| destino-4 | Crucero | https://stocksnap.io/photo/cruise-boat-AFN1UDKEMI |
+| destino-5 | Puerto Vallarta | https://wordpress.org/photos/photo/68965bea57/ |
+| destino-6 | Las Vegas | Wikimedia Commons: 2012.10.05.175945 Welcome sign Las Vegas Nevada.jpg |
+| destino-7 | Riviera Maya (Tulum) | https://www.rawpixel.com/image/5942783/ |
+| destino-8 | Nueva York | https://www.rawpixel.com/image/5927116/ |
+| destino-9 | Los Cabos | https://wordpress.org/photos/photo/7861f6b6b1/ |
+| nosotros-1 | Guadalajara | Wikimedia Commons: Catedral de Guadalajara 2022.jpg |

@@ -12,6 +12,9 @@ DC.NAV = [
   { href: 'agencias.html', label: 'Agencias', key: 'agencias', gate: 'A2', code: 'AGE', icon: 'handshake',
     desc: 'Trabajamos con agencias de viajes para coordinar itinerarios',
     pass: [['Trabajamos con', 'Agencias de viajes'], ['Coordinamos', 'Itinerarios'], ['Somos', 'El operador detrás']] },
+  { href: 'servicios.html', label: 'Servicios', key: 'servicios', gate: 'A3', code: 'SER', icon: 'briefcase',
+    desc: 'Para agencias y para público en general',
+    pass: [['Público general', 'Visa americana'], ['Agencias', 'Atención 24/7'], ['Seguimiento', 'Global']] },
   { href: 'destinos.html', label: 'Destinos', key: 'destinos', gate: 'B1', code: 'DES', icon: 'globe',
     desc: 'Cada lugar tiene su propia historia, su propio encanto',
     pass: [['Destinos', 'Nacionales'], ['Y también', 'Internacionales'], ['By', 'Destinos y Cruceros selectos']] },
@@ -50,16 +53,37 @@ DC.TEAM = [
     av: 'linear-gradient(150deg,#7FD8CF,#0A1F44)', img: 'assets/img/equipo-alexis.jpg' }
 ];
 
-/* Galería de destinos: en el sitio actual son fotos sin nombre. Sube las mismas fotos con estos nombres. */
+/* Destinos más buscados por viajeros mexicanos (Despegar y Expedia, 2026) + Los Cabos y cruceros.
+   Fotos CC0: fuentes en assets/img/LEEME.md */
 DC.GALERIA = [
-  { img: 'assets/img/destino-1.jpg', scene: 'beach' },
-  { img: 'assets/img/destino-2.jpg', scene: 'city' },
-  { img: 'assets/img/destino-3.jpg', scene: 'mountain' },
-  { img: 'assets/img/destino-4.jpg', scene: 'cruise' },
-  { img: 'assets/img/destino-5.jpg', scene: 'balloon' },
-  { img: 'assets/img/destino-6.jpg', scene: 'beach' },
-  { img: 'assets/img/destino-7.jpg', scene: 'night' },
-  { img: 'assets/img/destino-8.jpg', scene: 'mountain' }
+  { img: 'assets/img/destino-1.jpg', scene: 'beach', name: 'Cancún', tag: 'Nacional' },
+  { img: 'assets/img/destino-3.jpg', scene: 'city', name: 'Madrid', tag: 'Internacional' },
+  { img: 'assets/img/destino-7.jpg', scene: 'mountain', name: 'Riviera Maya', tag: 'Nacional' },
+  { img: 'assets/img/destino-8.jpg', scene: 'night', name: 'Nueva York', tag: 'Internacional' },
+  { img: 'assets/img/destino-4.jpg', scene: 'cruise', name: 'Cruceros', tag: 'Cruceros' },
+  { img: 'assets/img/destino-2.jpg', scene: 'city', name: 'Ciudad de México', tag: 'Nacional' },
+  { img: 'assets/img/destino-6.jpg', scene: 'night', name: 'Las Vegas', tag: 'Internacional' },
+  { img: 'assets/img/destino-5.jpg', scene: 'beach', name: 'Puerto Vallarta', tag: 'Nacional' },
+  { img: 'assets/img/destino-9.jpg', scene: 'beach', name: 'Los Cabos', tag: 'Nacional' }
+];
+
+/* Agencias que trabajan con Destino Click. bg = fondo propio del logo */
+DC.AGENCIAS = [
+  { name: 'Viajes Ultramar', img: 'assets/img/agencias/ultramar.png' },
+  { name: 'Alviento Viajes', img: 'assets/img/agencias/alviento.jpg' },
+  { name: 'Once Travel', img: 'assets/img/agencias/once.jpg', bg: '#E54D42' },
+  { name: 'Viajes del Bosque', img: 'assets/img/agencias/bosque.jpg', bg: '#532D1A' },
+  { name: 'G Travel', img: 'assets/img/agencias/gtravel.jpg' },
+  { name: 'Wyn Travel', img: 'assets/img/agencias/wyn.jpg' }
+];
+
+/* Publicaciones de Instagram: cada postal abre su publicación */
+DC.POSTS = [
+  { img: 'assets/img/ig-1.jpg', url: 'https://www.instagram.com/p/DhN3OeiFKBp/', text: 'Un viaje también se siente en colores' },
+  { img: 'assets/img/ig-2.jpg', url: 'https://www.instagram.com/p/DhLSpcSFGrn/', text: 'Parece que Santa ya terminó de repartir regalos…' },
+  { img: 'assets/img/ig-3.jpg', url: 'https://www.instagram.com/p/DhItmQ8iXnS/', text: 'Necesitas llenar ese vacío' },
+  { img: 'assets/img/ig-4.jpg', url: 'https://www.instagram.com/p/DhGIzSUFLw8/', text: '¿Qué viaje te toca según tu signo?' },
+  { img: 'assets/img/ig-5.jpg', url: 'https://www.instagram.com/p/DhDkghVGx7h/', text: 'Los grandes viajes comienzan con una buena organización' }
 ];
 
 /* Misión, visión y valores: textos de destinoclick.com */

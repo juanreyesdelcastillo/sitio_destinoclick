@@ -17,6 +17,7 @@
   <!-- 1 · DESPEGUE: la ventanilla se abre y, al hacer scroll, la atraviesas -->
   <section class="takeoff" id="takeoff" data-pin>
     <div class="takeoff__sticky">
+      <video class="takeoff__full" muted loop playsinline preload="auto" src="assets/video/ventanilla.mp4" aria-hidden="true"></video>
       <div class="cloud" data-parallax="0.3" style="left:3%;top:22%;scale:.6"></div>
       <div class="cloud" data-parallax="0.18" style="left:44%;top:12%;scale:.4;opacity:.8"></div>
       <div class="container takeoff__grid">
@@ -33,11 +34,7 @@
         <div class="takeoff__stage">
           <div class="window" aria-label="Ventanilla de avión con vista al destino">
             <div class="window__glass">
-              <div class="window__scenes" id="window-scenes">
-                <div class="media is-on" data-scene="beach" data-src="assets/img/ventanilla-1.jpg" data-ph="Foto vertical: playa o costa vista desde el avión" data-label="NACIONAL"></div>
-                <div class="media" data-scene="city" data-src="assets/img/ventanilla-2.jpg" data-ph="Foto vertical: ciudad vista desde el avión" data-label="INTERNACIONAL"></div>
-                <div class="media" data-scene="cruise" data-src="assets/img/ventanilla-3.jpg" data-ph="Foto vertical: crucero en mar abierto" data-label="CRUCEROS"></div>
-              </div>
+              <div class="window__scenes"><video class="window__video" muted loop playsinline autoplay preload="auto" poster="assets/img/ventanilla-poster.jpg" src="assets/video/ventanilla.mp4"></video></div>
               <div class="window__clouds" aria-hidden="true"><div class="cloud"></div><div class="cloud"></div><div class="cloud"></div></div>
               <div class="window__shade" aria-hidden="true"></div>
             </div>
@@ -81,6 +78,20 @@
         </div>
       </div>
       <div class="actions" style="margin-top:34px" data-reveal><a class="btn btn--lg" href="destinos.html" data-magnetic>Descubre más <i data-icon="arrow"></i></a></div>
+    </div>
+  </section>
+
+  <!-- 2b · SERVICIOS (resumen; el detalle está en servicios.html) -->
+  <section class="section section--sky" id="servicios">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:44px">
+        <span class="eyebrow" data-reveal><b>A3</b> Servicios</span>
+        <h2 class="title" data-reveal>¿Cómo <span class="route-ul">te ayudamos?</span></h2>
+      </div>
+      <div class="grid grid--2" data-stagger="90">
+        <a class="svc" href="servicios.html#publico"><span class="svc__for">Público en general</span><h3>Trámite de visa americana</h3><p>Asesoría y gestión para tu solicitud por primera vez o tu renovación.</p><span class="link-arrow">Ver servicio <i data-icon="arrow"></i></span></a>
+        <a class="svc svc--navy" href="servicios.html#agencias"><span class="svc__for">Agencias de viajes</span><h3>Contigo 24/7</h3><p>Atención para agencias, seguimiento global y seguimiento a tus reservas.</p><span class="link-arrow">Ver servicios <i data-icon="arrow"></i></span></a>
+      </div>
     </div>
   </section>
 
@@ -158,7 +169,7 @@
         <span class="eyebrow" data-reveal><b>BG</b> Reclamo de equipaje</span>
         <h2 data-reveal>Proyecta el destino preferido de tus clientes.</h2>
         <p class="lead" data-reveal>En www.destinoclick.com</p>
-        <div class="actions" data-reveal><a class="btn btn--light btn--lg" href="destinos.html" data-magnetic>Ver destinos <i data-icon="arrow"></i></a></div>
+        <div class="actions" data-reveal><a class="btn btn--lg" href="destinos.html" data-magnetic>Ver destinos <i data-icon="arrow"></i></a></div>
       </div>
       <div class="luggage-tag__wrap" data-reveal="drop">
         <div class="luggage-tag">
@@ -209,11 +220,6 @@
           <div class="postage" data-mark></div>
           <span class="postmark">GDL<br>✈<br>MÉXICO</span>
         </article>
-        <a class="postcard" data-drag href="https://www.instagram.com/destino_click/" target="_blank" rel="noopener" style="left:30%;top:0;--r:5deg"><div class="media" data-scene="plane" data-src="assets/img/ig-1.jpg" data-ph="Post: Un viaje es más que elegir un destino"></div><figcaption>Un viaje es más que elegir un destino</figcaption></a>
-        <a class="postcard" data-drag href="https://www.instagram.com/destino_click/" target="_blank" rel="noopener" style="left:52%;top:120px;--r:-4deg"><div class="media" data-scene="beach" data-src="assets/img/ig-2.jpg" data-ph="Post: chat Destino Click"></div><figcaption>¿De verdad? 😍</figcaption></a>
-        <a class="postcard" data-drag href="https://www.instagram.com/destino_click/" target="_blank" rel="noopener" style="left:74%;top:10px;--r:3deg"><div class="media" data-scene="balloon" data-src="assets/img/ig-3.jpg" data-ph="Post: Que así luzcan tus instantáneas"></div><figcaption>Que así luzcan tus instantáneas</figcaption></a>
-        <a class="postcard" data-drag href="https://www.instagram.com/destino_click/" target="_blank" rel="noopener" style="left:12%;top:330px;--r:-2deg"><div class="media" data-scene="mountain" data-src="assets/img/ig-4.jpg" data-ph="Post: La señal que necesitas"></div><figcaption>La señal que necesitas</figcaption></a>
-        <a class="postcard" data-drag href="https://www.instagram.com/destino_click/" target="_blank" rel="noopener" style="left:68%;top:330px;--r:6deg"><div class="media" data-scene="cruise" data-src="assets/img/ig-5.jpg" data-ph="Post: Somos el operador detrás de cada experiencia"></div><figcaption>Somos el operador detrás de cada experiencia</figcaption></a>
       </div>
     </div>
   </section>
@@ -250,8 +256,12 @@
   // Contenido generado antes de main.js (para que reciba íconos, imágenes y animaciones)
   (function () {
     document.getElementById('dest-carousel').innerHTML = DC.GALERIA.map((g, i) =>
-      '<button class="carousel__slide" type="button" data-lightbox aria-label="Ver foto ' + (i + 1) + '">' +
-        '<div class="media" data-scene="' + g.scene + '" data-src="' + g.img + '" data-ph="Foto ' + (i + 1) + ' de la galería de destinos"></div></button>').join('');
+      '<button class="carousel__slide" type="button" data-lightbox aria-label="Ver foto de ' + g.name + '">' +
+        '<div class="media" data-scene="' + g.scene + '" data-src="' + g.img + '" data-alt="' + g.name + '"></div><span class="carousel__name">' + g.name + '</span></button>').join('');
+
+    const spots = ['left:30%;top:0;--r:5deg', 'left:52%;top:110px;--r:-4deg', 'left:75%;top:10px;--r:3deg', 'left:9%;top:350px;--r:-2deg', 'left:73%;top:440px;--r:6deg'];
+    document.querySelector('.postboard').insertAdjacentHTML('beforeend', DC.POSTS.map((p, i) =>
+      '<a class="postcard" data-drag href="' + p.url + '" target="_blank" rel="noopener" style="' + spots[i % spots.length] + '"><div class="media" data-scene="plane" data-src="' + p.img + '" data-alt="' + p.text + '"></div><figcaption>' + p.text + '</figcaption></a>').join(''));
 
     document.getElementById('gates').innerHTML = DC.NAV.map(n =>
       '<a class="gate" href="' + n.href + '"><span class="gate__code">' + n.gate + '</span><span class="gate__icon"><i data-icon="' + n.icon + '"></i></span>' +
@@ -261,15 +271,22 @@
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.add('is-loaded'), 200));
 
-      /* Ventanilla: cambia de vista cada pocos segundos */
-      const scenes = [...document.querySelectorAll('#window-scenes > .media')];
+      /* Ventanilla: el video corre dentro del cristal; al atravesarlo se ve completo en pantalla */
       const fly = document.getElementById('flyover');
-      let si = 0;
-      DC.flap(fly, scenes[0].dataset.label, 13);
-      if (!reduce) setInterval(() => {
-        scenes[si].classList.remove('is-on'); si = (si + 1) % scenes.length; scenes[si].classList.add('is-on');
-        DC.flap(fly, scenes[si].dataset.label, 13);
-      }, 4200);
+      const labels = ['NACIONAL', 'INTERNACIONAL', 'CRUCEROS'];
+      let li = 0;
+      DC.flap(fly, labels[0], 13);
+      const small = document.querySelector('.window__video'), full = document.querySelector('.takeoff__full');
+      if (reduce) { small.removeAttribute('autoplay'); small.pause(); }
+      else {
+        setInterval(() => { li = (li + 1) % labels.length; DC.flap(fly, labels[li], 13); }, 3200);
+        small.play().catch(() => {});
+        document.getElementById('takeoff').addEventListener('progress', e => {
+          const on = e.detail > .12 && e.detail < 1;
+          if (on && full.paused) { full.currentTime = small.currentTime; full.play().catch(() => {}); }
+          else if (!on && !full.paused) full.pause();
+        });
+      }
 
       /* Altímetro ligado al despegue (decorativo) */
       const alt = document.getElementById('alt'), spd = document.getElementById('spd');

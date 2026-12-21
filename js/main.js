@@ -82,7 +82,11 @@
       const img = new Image();
       img.alt = el.dataset.alt || el.dataset.ph || '';
       img.decoding = 'async'; img.loading = 'lazy';
-      img.onload = () => { img.className = 'media__img'; el.appendChild(img); el.classList.add('has-img'); };
+      // Debe estar en la página antes de cargar: el navegador no pide imágenes lazy sueltas
+      img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;opacity:0';
+      img.onload = () => { img.style.cssText = ''; img.className = 'media__img'; el.classList.add('has-img'); };
+      img.onerror = () => img.remove();
+      el.appendChild(img);
       img.src = el.dataset.src;
     }
   });
@@ -375,7 +379,8 @@
     lbItems.forEach(it => it.addEventListener('click', () => {
       const m = it.querySelector('.media'); last = it;
       lbm.removeAttribute('data-ready'); lbm.innerHTML = ''; lbm.classList.remove('has-img');
-      ['scene', 'src', 'ph'].forEach(k => { if (m.dataset[k]) lbm.dataset[k] = m.dataset[k]; else delete lbm.dataset[k]; });
+      lbm.classList.toggle('media--fit', it.hasAttribute('data-fit') || it.classList.contains('polaroid'));
+      ['scene', 'src', 'ph', 'alt'].forEach(k => { if (m.dataset[k]) lbm.dataset[k] = m.dataset[k]; else delete lbm.dataset[k]; });
       DC.paintMedia(lb);
       lb.hidden = false; requestAnimationFrame(() => lb.classList.add('is-open'));
       lb.querySelector('.modal__close').focus();

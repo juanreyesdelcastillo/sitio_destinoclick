@@ -49,12 +49,11 @@
 <div data-site-footer></div>
 <script src="js/data.js"></script>
 <script>
-  // Postales sin nombres inventados: solo las fotos de la galería actual
   document.getElementById('gallery').innerHTML = DC.GALERIA.map((g, i) =>
-    '<button class="pc gallery-item" type="button" data-lightbox aria-label="Ver foto ' + (i + 1) + '">' +
-      '<div class="media" data-scene="' + g.scene + '" data-src="' + g.img + '" data-ph="Foto ' + (i + 1) + ' de la galería de destinos"></div>' +
+    '<button class="pc gallery-item" type="button" data-lightbox aria-label="Ver foto de ' + g.name + '">' +
+      '<div class="media" data-scene="' + g.scene + '" data-src="' + g.img + '" data-alt="' + g.name + '"></div>' +
       '<span class="pc__stamp"><span>DC</span></span><span class="pc__postmark">GDL<br>✈<br>MÉXICO</span>' +
-      '<span class="pc__body"><span class="pc__tag">Destino Click</span></span></button>').join('');
+      '<span class="pc__body"><span class="pc__tag">' + g.tag + '</span><h3>' + g.name + '</h3></span></button>').join('');
 </script>
 <script src="js/main.js"></script>
 </body>
