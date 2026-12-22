@@ -33,6 +33,7 @@ DC.CONTACT = {
   phone: '+52 333 956 9239',
   phoneHref: 'tel:+523339569239',
   whatsapp: '523339569239',
+  email: 'lucy@destinosycrucerosselectos.com',
   city: 'Guadalajara, Jalisco',
   instagram: 'https://www.instagram.com/destino_click/',
   igHandle: '@destino_click',
@@ -47,9 +48,9 @@ DC.TEAM = [
     av: 'linear-gradient(150deg,#35B9DE,#0F3A7D)', img: 'assets/img/equipo-cesar.jpg' },
   { id: 'luz', name: 'Luz María Gamboa', role: 'Reservaciones y ventas', phone: '33 3956 9239', wa: '523339569239',
     av: 'linear-gradient(150deg,#5FD3C6,#0F9E9A)', img: 'assets/img/equipo-luz.jpg' },
-  { id: 'marilyn', name: 'Marilyn Figeroa', role: 'Marketing y desarrollo digital', phone: '33 3968 2000', wa: '523339682000', // PENDIENTE: confirmar si es "Figueroa"
+  { id: 'marilyn', name: 'Marilyn Figeroa', role: 'Reservaciones y ventas', phone: '33 3968 2000', wa: '523339682000', // PENDIENTE: confirmar si es "Figueroa"
     av: 'linear-gradient(150deg,#9FE3F2,#1E7FB8)', img: 'assets/img/equipo-marilyn.jpg' },
-  { id: 'alexis', name: 'Alexis Arias', role: '', phone: '771 240 4043', wa: '527712404043', // PENDIENTE: el sitio no indica su área
+  { id: 'alexis', name: 'Alexis Arias', role: 'Marketing y desarrollo digital', phone: '771 240 4043', wa: '527712404043',
     av: 'linear-gradient(150deg,#7FD8CF,#0A1F44)', img: 'assets/img/equipo-alexis.jpg' }
 ];
 

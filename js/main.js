@@ -36,6 +36,7 @@
     sparkle: '<path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7Z"/>',
     phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
     whatsapp: '<path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3 3l-4.5 1.5Z"/><path d="M9 9.5c.3 2 2.5 4.3 4.5 4.8l1.2-1.2 1.8.9c-.2 1-1 1.7-2 1.7-3 0-6.5-3.5-6.5-6.5 0-1 .7-1.8 1.7-2l.9 1.8L9 9.5Z"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/>',
     instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/>',
     facebook: '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8Z"/>',
     x: '<path d="M6 6l12 12M18 6 6 18"/>',
@@ -146,7 +147,7 @@
       '<div class="stack">' + DC.logo('logo--inv logo--lg') +
       '<p class="small" style="color:var(--text-inv-2);max-width:28em">Ubicados en Guadalajara, somos una agencia mayorista de viajes dedicada a brindar experiencias emocionantes y únicas.</p></div>' +
       '<div><h4>Puertas</h4><ul><li><a href="index.html"><span class="mono">A0</span> Inicio</a></li>' + DC.NAV.map(n => '<li><a href="' + n.href + '"><span class="mono">' + n.gate + '</span> ' + n.label + '</a></li>').join('') + '</ul></div>' +
-      '<div><h4>Contacto</h4><ul><li><a href="' + C.phoneHref + '">' + C.phone + '</a></li><li><a href="' + DC.wa() + '" target="_blank" rel="noopener">WhatsApp</a></li><li>' + C.city + '</li></ul></div>' +
+      '<div><h4>Contacto</h4><ul><li><a href="' + C.phoneHref + '">' + C.phone + '</a></li><li><a href="' + DC.wa() + '" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:' + C.email + '" class="footer-mail">' + C.email.replace('@', '@<wbr>') + '</a></li><li>' + C.city + '</li></ul></div>' +
       '<div><h4>Síguenos</h4><ul><li><a href="' + C.instagram + '" target="_blank" rel="noopener">Instagram ' + C.igHandle + '</a></li><li><a href="' + C.facebook + '" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://juanreyesdelcastillo.github.io/destinoclick/" target="_blank" rel="noopener">Iniciar experiencia ↗</a></li></ul></div>' +
       '</div>' +
       '<div class="footer-bar"><span>© ' + new Date().getFullYear() + ' Destino Click · By Destinos y Cruceros selectos</span><div class="socials">' +
@@ -441,19 +442,35 @@
     });
   });
 
-  /* ---------- Formularios → WhatsApp con mensaje armado ---------- */
-  document.querySelectorAll('form[data-wa]').forEach(form => {
-    form.addEventListener('submit', e => {
+  /* ---------- Formularios → correo (FormSubmit). Si falla, abre el correo del visitante ya redactado ---------- */
+  document.querySelectorAll('form[data-mail]').forEach(form => {
+    const btn = form.querySelector('[type="submit"]'), ok = form.querySelector('.form-ok'), label = btn.innerHTML;
+    form.addEventListener('submit', async e => {
       e.preventDefault();
-      if (!form.reportValidity()) return;
-      const lines = [form.dataset.wa];
+      if (!form.reportValidity() || form.classList.contains('is-sending')) return;
+      const data = {}, lines = [];
       [...form.elements].forEach(f => {
         if (!f.name || !f.value || (f.type === 'radio' && !f.checked)) return;
-        lines.push('• ' + (f.dataset.label || f.name) + ': ' + f.value);
+        data[f.dataset.label || f.name] = f.value;
+        lines.push((f.dataset.label || f.name) + ': ' + f.value);
       });
-      window.open(DC.wa(lines.join('\n')), '_blank', 'noopener');
-      form.classList.add('is-sent');
-      const ok = form.querySelector('.form-ok');
+      const subject = form.dataset.mail + (form.asunto && form.asunto.value ? ' · ' + form.asunto.value : '');
+      form.classList.add('is-sending'); btn.disabled = true; btn.textContent = 'Enviando…';
+      let sent = false;
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/' + DC.CONTACT.email, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(Object.assign({ _subject: subject, _template: 'table', _replyto: form.email && form.email.value || undefined }, data))
+        });
+        const j = await r.json().catch(() => ({}));
+        sent = r.ok && String(j.success) === 'true';
+      } catch (err) { /* sin red o servicio caído */ }
+      form.classList.remove('is-sending'); btn.disabled = false; btn.innerHTML = label;
+      if (!sent) {
+        location.href = 'mailto:' + DC.CONTACT.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+        return;
+      }
+      form.reset(); form.classList.add('is-sent');
       if (ok) { ok.hidden = false; ok.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     });
   });

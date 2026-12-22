@@ -22,7 +22,12 @@
       </div>
       <a class="btn btn--lg" href="https://wa.me/523339569239?text=Hola%20Destino%20Click%2C%20tengo%20una%20agencia%20de%20viajes%20y%20quiero%20trabajar%20con%20ustedes." target="_blank" rel="noopener" data-magnetic><i data-icon="whatsapp"></i> Suma tu agencia</a>
     </div>
-    <div class="agbelt"><div class="agbelt__track" id="agencies"></div></div>
+    <div class="agbelt" tabindex="0" aria-label="Carrusel de agencias: desliza o usa las flechas"><div class="agbelt__track" id="agencies"></div></div>
+    <div class="container agbelt__nav">
+      <button class="agbelt__btn" type="button" data-dir="-1" aria-label="Agencia anterior"><i data-icon="arrow"></i></button>
+      <span class="agbelt__hint">Desliza para ver más</span>
+      <button class="agbelt__btn" type="button" data-dir="1" aria-label="Agencia siguiente"><i data-icon="arrow"></i></button>
+    </div>
   </section>
 
   <section class="pass-hero pass-hero--after" data-pass="agencias">
@@ -74,9 +79,10 @@
         <div class="freqs" data-stagger="90">
           <a class="freq" href="tel:+523339569239"><span class="icon-badge"><i data-icon="phone"></i></span><span><small>TELÉFONO · MÉXICO</small><strong>+52 333 956 9239</strong></span><i data-icon="arrow-up-right" style="width:20px;height:20px;color:var(--teal-300)"></i></a>
           <a class="freq" href="https://wa.me/523339569239" target="_blank" rel="noopener"><span class="icon-badge"><i data-icon="whatsapp"></i></span><span><small>WHATSAPP</small><strong>Escríbenos</strong></span><i data-icon="arrow-up-right" style="width:20px;height:20px;color:var(--teal-300)"></i></a>
+          <a class="freq" href="mailto:lucy@destinosycrucerosselectos.com"><span class="icon-badge"><i data-icon="mail"></i></span><span><small>CORREO</small><strong class="freq__mail">lucy@<wbr>destinosycrucerosselectos.com</strong></span><i data-icon="arrow-up-right" style="width:20px;height:20px;color:var(--teal-300)"></i></a>
         </div>
       </div>
-      <form class="checkin" data-wa="Hola Destino Click, les escribo desde su sitio web (agencias):" data-reveal="pass">
+      <form class="checkin" data-mail="Sitio web · Agencias" data-reveal="pass">
         <div class="checkin__main">
           <div class="checkin__head"><span>CONTACTO · AGENCIAS</span><b>A2</b></div>
           <div class="form-row">
@@ -103,6 +109,49 @@
   document.getElementById('agencies').innerHTML = [0, 1, 2, 3].map(r => DC.AGENCIAS.map((a, i) =>
     '<figure class="agtag" style="--i:' + i + (a.bg ? ';--bg:' + a.bg : '') + '"' + (r ? ' aria-hidden="true"' : '') + '><div class="agtag__card"><div class="agtag__logo"><img src="' + a.img + '" alt="' + (r ? '' : a.name) + '"></div>' +
     '<figcaption>' + a.name + '</figcaption></div></figure>').join('')).join('');
+
+  // Banda de agencias: avanza sola, pero se puede deslizar/arrastrar o mover con las flechas; retoma sola a los 3 s
+  (() => {
+    const belt = document.querySelector('.agbelt'), track = belt.firstElementChild;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = 0, pos = 0, last = 0, resumeAt = 0, hold = false, anim = null;
+    const step = () => track.children[1].offsetLeft - track.children[0].offsetLeft;
+    const speed = () => W / (innerWidth <= 600 ? 44 : 64); // px/s, el mismo ritmo de antes
+    const measure = () => { W = track.scrollWidth / 4; if (!pos) pos = W; belt.scrollLeft = pos; };
+    const wrap = () => { if (pos >= 2 * W) pos -= W; else if (pos < W) pos += W; };
+    const pause = ms => { resumeAt = performance.now() + ms; };
+    const frame = t => {
+      const dt = Math.min((t - last) / 1000, .1); last = t;
+      if (Math.abs(belt.scrollLeft - pos) > 2) pos = belt.scrollLeft; // el usuario lo movió
+      if (anim) {
+        const k = Math.min((t - anim.t0) / 450, 1), e = 1 - Math.pow(1 - k, 3);
+        pos = anim.from + (anim.to - anim.from) * e; if (k === 1) { anim = null; pause(3000); }
+      } else if (!hold && !reduce && t > resumeAt) pos += speed() * dt;
+      wrap(); if (Math.abs(belt.scrollLeft - pos) > .5) belt.scrollLeft = pos;
+      requestAnimationFrame(frame);
+    };
+    // táctil: scroll nativo; ratón: arrastrar
+    belt.addEventListener('touchstart', () => { hold = true; anim = null; }, { passive: true });
+    belt.addEventListener('touchend', () => { hold = false; pause(3000); }, { passive: true });
+    belt.addEventListener('wheel', () => { anim = null; pause(3000); }, { passive: true });
+    belt.addEventListener('mouseenter', () => { hold = true; });
+    belt.addEventListener('mouseleave', () => { hold = false; pause(800); });
+    let drag = null;
+    belt.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button) return;
+      drag = { x: e.clientX, s: belt.scrollLeft }; anim = null; belt.classList.add('is-drag'); belt.setPointerCapture(e.pointerId);
+    });
+    belt.addEventListener('pointermove', e => { if (drag) { pos = drag.s - (e.clientX - drag.x); wrap(); belt.scrollLeft = pos; } });
+    const end = () => { if (drag) { drag = null; belt.classList.remove('is-drag'); pause(3000); } };
+    belt.addEventListener('pointerup', end); belt.addEventListener('pointercancel', end);
+    belt.addEventListener('dragstart', e => e.preventDefault());
+    const nudge = dir => { anim = { from: pos, to: Math.round((pos + dir * step()) / step()) * step(), t0: performance.now() }; };
+    document.querySelectorAll('.agbelt__btn').forEach(b => b.addEventListener('click', () => nudge(+b.dataset.dir)));
+    belt.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); nudge(e.key === 'ArrowRight' ? 1 : -1); } });
+    addEventListener('resize', () => { const r = pos / (W || 1); W = track.scrollWidth / 4; pos = r * W; });
+    addEventListener('load', measure); measure();
+    requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
+  })();
 </script>
 <script src="js/main.js"></script>
 </body>
